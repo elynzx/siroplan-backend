@@ -1,0 +1,65 @@
+package com.siroplan.backend.model;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+@Entity
+@Table(name = "task")
+@Getter
+@Setter
+@NoArgsConstructor
+public class Task {
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(updatable = false, nullable = false)
+    private UUID id;
+
+    @NotBlank(message = "Title is required")
+    @Size(max = 150)
+    @Column(nullable = false, length = 150)
+    private String title;
+
+    @NotBlank(message = "Description is required")
+    @Column(nullable = false, columnDefinition = "TEXT")
+    private String description;
+
+    @NotBlank(message = "Assignee is required")
+    @Size(max = 100)
+    @Column(nullable = false, length = 100)
+    private String assignee;
+
+    @NotNull(message = "Deadline is required")
+    @Column(nullable = false)
+    private LocalDate deadline;
+
+    @NotNull(message = "Priority is required")
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private Priority priority = Priority.MEDIUM;
+
+    @NotNull(message = "Status is required")
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 25)
+    private TaskStatus status = TaskStatus.TO_DO;
+
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt = LocalDateTime.now();
+
+    @ManyToOne
+    @JoinColumn(name = "project_id", nullable = false)
+    private Project project;
+
+    @OneToMany(mappedBy = "task", cascade = CascadeType.ALL)
+    private List<SubTask> subTasks = new ArrayList<>();
+}
