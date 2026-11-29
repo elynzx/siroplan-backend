@@ -7,11 +7,15 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.UUID;
+
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 public class SubTaskRequestDTO {
+
+    private UUID id;
 
     @NotBlank(message = "Description is required")
     @Size(max = 255)

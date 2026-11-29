@@ -3,9 +3,8 @@ package com.siroplan.backend.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
+
 import java.util.UUID;
 
 @Entity
@@ -13,6 +12,8 @@ import java.util.UUID;
 @Getter
 @Setter
 @NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class SubTask {
 
     @Id
@@ -26,6 +27,7 @@ public class SubTask {
     private String description;
 
     @Column(nullable = false)
+    @Builder.Default
     private boolean completed = false;
 
     @ManyToOne(fetch = FetchType.LAZY)
