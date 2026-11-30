@@ -11,10 +11,13 @@ public class CorsConfig implements WebMvcConfigurer {
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/api/**")
                 .allowedOrigins(
-                        "http://127.0.0.1:5500",
+                        "https://siroplan.elynzx.workers.dev",
                         "http://localhost:5500",
-                        "http://localhost:3000")
+                        "http://127.0.0.1:5500",
+                        "http://localhost:3000"
+                )
                 .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
-                .allowedHeaders("*");
+                .allowedHeaders("*")
+                .allowCredentials(true);
     }
 }
